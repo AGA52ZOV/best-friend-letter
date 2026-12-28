@@ -1,0 +1,797 @@
+/* ==========================================================================
+   Design Tokens — Warm Romantic Stationery Aesthetic
+   ========================================================================== */
+:root {
+  /* Palette */
+  --color-bg-top: #f7ece8;
+  --color-bg-bottom: #ecd8d4;
+  --color-paper: #fdfaf5;
+  --color-paper-warm: #f7efe4;
+  --color-paper-edge: #e7d8c9;
+  --color-ink: #3f2d2a;
+  --color-ink-soft: #6e5550;
+  --color-ink-muted: #9b827b;
+
+  --color-rose: #c85a72;
+  --color-rose-deep: #9e3d54;
+  --color-rose-soft: #f5dde2;
+  --color-gold: #c69a58;
+  --color-gold-soft: rgba(198, 154, 88, 0.25);
+
+  /* Typography */
+  --font-serif: 'Cormorant Garamond', Georgia, serif;
+  --font-hand: 'Caveat', cursive;
+  --font-sans: 'Manrope', system-ui, -apple-system, sans-serif;
+
+  /* Sizing */
+  --letter-width: min(92vw, 560px);
+  --radius-paper: 10px;
+  --radius-pill: 999px;
+
+  /* Shadows */
+  --shadow-folded:
+    0 24px 50px -12px rgba(74, 42, 38, 0.22),
+    0 8px 20px -6px rgba(74, 42, 38, 0.12);
+  --shadow-open:
+    0 30px 65px -15px rgba(74, 42, 38, 0.18),
+    0 10px 25px -8px rgba(74, 42, 38, 0.08);
+  --shadow-seal:
+    0 8px 18px rgba(158, 61, 84, 0.38),
+    inset 0 2px 4px rgba(255, 225, 230, 0.35),
+    inset 0 -3px 6px rgba(90, 22, 38, 0.45);
+
+  /* Easings */
+  --ease-paper: cubic-bezier(0.32, 0.72, 0.24, 1);
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* ==========================================================================
+   Reset & Base
+   ========================================================================== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  min-height: 100dvh;
+  font-family: var(--font-sans);
+  color: var(--color-ink);
+  background:
+    radial-gradient(circle at 18% 15%, rgba(255, 248, 243, 0.85) 0%, transparent 48%),
+    radial-gradient(circle at 85% 82%, rgba(236, 198, 206, 0.45) 0%, transparent 50%),
+    linear-gradient(155deg, var(--color-bg-top) 0%, var(--color-bg-bottom) 100%);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  position: relative;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  border: none;
+  background: none;
+  cursor: pointer;
+}
+
+button:focus-visible {
+  outline: 2px solid var(--color-rose);
+  outline-offset: 3px;
+}
+
+/* ==========================================================================
+   Ambient Background & Canvas
+   ========================================================================== */
+.ambient-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.bg-glow {
+  position: fixed;
+  border-radius: 50%;
+  filter: blur(70px);
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.55;
+}
+
+.bg-glow--one {
+  width: 420px;
+  height: 420px;
+  background: rgba(242, 186, 198, 0.45);
+  top: -120px;
+  right: -80px;
+}
+
+.bg-glow--two {
+  width: 380px;
+  height: 380px;
+  background: rgba(235, 205, 168, 0.42);
+  bottom: -100px;
+  left: -90px;
+}
+
+/* ==========================================================================
+   Top Bar
+   ========================================================================== */
+.top-bar {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  z-index: 30;
+}
+
+.icon-btn {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: var(--color-ink-soft);
+  background: rgba(253, 250, 245, 0.72);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(198, 154, 88, 0.25);
+  box-shadow: 0 4px 14px rgba(74, 42, 38, 0.08);
+  transition: transform 220ms var(--ease-out-expo), color 220ms ease, background 220ms ease;
+}
+
+.icon-btn:hover {
+  transform: translateY(-1px);
+  color: var(--color-rose);
+  background: rgba(253, 250, 245, 0.92);
+}
+
+.icon-btn__svg {
+  width: 19px;
+  height: 19px;
+}
+
+.icon-btn__svg--off {
+  display: none;
+}
+
+.icon-btn[aria-pressed="false"] .icon-btn__svg--on {
+  display: none;
+}
+
+.icon-btn[aria-pressed="false"] .icon-btn__svg--off {
+  display: block;
+}
+
+/* ==========================================================================
+   Main Stage Layout
+   ========================================================================== */
+.stage {
+  position: relative;
+  z-index: 2;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 52px 16px 64px;
+  gap: 24px;
+}
+
+.stage__hint {
+  font-family: var(--font-hand);
+  font-size: 1.45rem;
+  color: var(--color-ink-soft);
+  letter-spacing: 0.01em;
+  text-align: center;
+  transition: opacity 420ms ease, transform 420ms var(--ease-out-expo);
+}
+
+.stage__hint.is-hidden {
+  opacity: 0;
+  transform: translateY(-8px);
+  pointer-events: none;
+}
+
+/* ==========================================================================
+   3D Letter Container & Paper Panels
+   ========================================================================== */
+.letter-scene {
+  width: var(--letter-width);
+  perspective: 1800px;
+  position: relative;
+  transition: transform 950ms var(--ease-paper);
+}
+
+/* Center the folded packet visually when top & bottom flaps are folded */
+.letter-scene.is-folded {
+  cursor: pointer;
+}
+
+.letter-tilt {
+  width: 100%;
+  transform-style: preserve-3d;
+  transition: transform 350ms var(--ease-out-expo);
+}
+
+.letter {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  transform-style: preserve-3d;
+  position: relative;
+}
+
+/* Shared Panel Base */
+.panel {
+  position: relative;
+  width: 100%;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.panel__face {
+  position: relative;
+  width: 100%;
+  background: linear-gradient(180deg, var(--color-paper) 0%, var(--color-paper-warm) 100%);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  overflow: hidden;
+  border-left: 1px solid rgba(198, 154, 88, 0.24);
+  border-right: 1px solid rgba(198, 154, 88, 0.24);
+}
+
+.panel__face--back {
+  position: absolute;
+  inset: 0;
+  transform: rotateX(180deg) translateZ(1px);
+  background: linear-gradient(145deg, #fbf4ea 0%, #f1e3d3 100%);
+  border: 1px solid rgba(198, 154, 88, 0.34);
+}
+
+/* Subtle paper grain texture via pure CSS SVG noise */
+.paper-grain {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.32;
+  background-image: radial-gradient(rgba(120, 82, 68, 0.14) 0.6px, transparent 0.6px);
+  background-size: 14px 14px;
+}
+
+/* Panel Specific Borders & Layering */
+.panel--top {
+  z-index: 3;
+  transform-origin: bottom center;
+}
+
+.panel--top .panel__face--front {
+  border-top: 1px solid rgba(198, 154, 88, 0.28);
+  border-radius: var(--radius-paper) var(--radius-paper) 0 0;
+}
+
+.panel--top .panel__face--back {
+  border-radius: var(--radius-paper) var(--radius-paper) 14px 14px;
+  box-shadow:
+    0 14px 28px -8px rgba(74, 42, 38, 0.2),
+    0 4px 10px -2px rgba(74, 42, 38, 0.1);
+  overflow: visible;
+}
+
+.panel--middle {
+  z-index: 1;
+}
+
+.panel--middle .panel__face--front {
+  box-shadow: var(--shadow-open);
+}
+
+.panel--bottom {
+  z-index: 2;
+  transform-origin: top center;
+}
+
+.panel--bottom .panel__face--front {
+  border-bottom: 1px solid rgba(198, 154, 88, 0.28);
+  border-radius: 0 0 var(--radius-paper) var(--radius-paper);
+  box-shadow: 0 24px 48px -14px rgba(74, 42, 38, 0.18);
+}
+
+.panel--bottom .panel__face--back {
+  border-radius: var(--radius-paper);
+  background: linear-gradient(180deg, #efe0ce 0%, #f8efe4 100%);
+  box-shadow: var(--shadow-folded);
+}
+
+/* Paper Fold Crease Lines & Dynamic Shadows */
+.crease-line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 1px;
+  pointer-events: none;
+  z-index: 4;
+}
+
+.crease-line--top {
+  top: 0;
+  background: linear-gradient(90deg, transparent, rgba(138, 98, 82, 0.22) 20%, rgba(138, 98, 82, 0.22) 80%, transparent);
+}
+
+.crease-line--bottom {
+  bottom: 0;
+  background: linear-gradient(90deg, transparent, rgba(138, 98, 82, 0.22) 20%, rgba(138, 98, 82, 0.22) 80%, transparent);
+}
+
+.crease-shadow {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 44px;
+  pointer-events: none;
+  z-index: 3;
+  opacity: 0;
+  transition: opacity 700ms ease;
+}
+
+.crease-shadow--top {
+  bottom: 0;
+  background: linear-gradient(to top, rgba(98, 66, 56, 0.16), transparent);
+}
+
+.crease-shadow--bottom {
+  top: 0;
+  background: linear-gradient(to bottom, rgba(98, 66, 56, 0.16), transparent);
+}
+
+.letter-scene.is-folded .crease-shadow,
+.letter-scene.is-unfolding .crease-shadow {
+  opacity: 1;
+}
+
+/* ==========================================================================
+   Folded Cover Design & Wax Seal
+   ========================================================================== */
+.cover {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 24px 36px;
+  text-align: center;
+}
+
+.cover__frame {
+  width: 100%;
+  height: 100%;
+  border: 1px solid rgba(198, 154, 88, 0.35);
+  border-radius: 6px;
+  padding: 20px 20px 30px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  position: relative;
+}
+
+.cover__ornament {
+  color: var(--color-gold);
+  font-size: 1rem;
+  opacity: 0.85;
+}
+
+.cover__eyebrow {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.22em;
+  color: var(--color-ink-muted);
+}
+
+.cover__title {
+  font-family: var(--font-serif);
+  font-size: clamp(1.6rem, 4.5vw, 2.15rem);
+  font-weight: 600;
+  font-style: italic;
+  color: var(--color-ink);
+  line-height: 1.2;
+}
+
+.cover__subtitle {
+  font-family: var(--font-hand);
+  font-size: 1.25rem;
+  color: var(--color-rose);
+}
+
+/* Wax Seal — sits right across the folded flap seam */
+.wax-seal {
+  position: absolute;
+  bottom: -28px;
+  left: 50%;
+  transform: translateX(-50%) translateZ(4px);
+  width: 66px;
+  height: 66px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 32% 28%, #df7389 0%, var(--color-rose) 48%, var(--color-rose-deep) 100%);
+  box-shadow: var(--shadow-seal);
+  display: grid;
+  place-items: center;
+  z-index: 6;
+  transition: transform 320ms var(--ease-spring), opacity 320ms ease, filter 320ms ease;
+}
+
+.wax-seal::before {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: 52% 48% 54% 46% / 47% 53% 47% 53%;
+  background: radial-gradient(circle at 35% 30%, #d4647c, var(--color-rose-deep));
+  z-index: -1;
+  opacity: 0.92;
+}
+
+.wax-seal__ring {
+  position: absolute;
+  inset: 7px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 224, 230, 0.35);
+}
+
+.wax-seal__inner {
+  display: grid;
+  place-items: center;
+  color: rgba(255, 238, 240, 0.92);
+  filter: drop-shadow(0 1px 1px rgba(90, 22, 38, 0.4));
+}
+
+.wax-seal__heart {
+  width: 24px;
+  height: 24px;
+}
+
+.letter-scene.is-folded:hover .wax-seal {
+  transform: translateX(-50%) scale(1.09);
+}
+
+.wax-seal.is-breaking {
+  transform: translateX(-50%) scale(1.32);
+  opacity: 0;
+  filter: blur(3px);
+  pointer-events: none;
+}
+
+/* ==========================================================================
+   Inside Letter — Top Panel
+   ========================================================================== */
+.letter-top {
+  padding: 36px 28px 26px;
+  text-align: center;
+  min-height: 245px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.corner-floral {
+  position: absolute;
+  top: 12px;
+  width: 64px;
+  height: 64px;
+  color: var(--color-gold);
+  opacity: 0.65;
+  pointer-events: none;
+}
+
+.corner-floral--left {
+  left: 12px;
+}
+
+.corner-floral--right {
+  right: 12px;
+  transform: scaleX(-1);
+}
+
+.letter-top__content {
+  position: relative;
+  z-index: 2;
+  max-width: 440px;
+}
+
+.letter-tag {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: var(--color-gold);
+  margin-bottom: 10px;
+}
+
+.letter-heading {
+  font-family: var(--font-serif);
+  font-size: clamp(1.9rem, 5vw, 2.55rem);
+  font-weight: 600;
+  font-style: italic;
+  line-height: 1.15;
+  color: var(--color-ink);
+  margin-bottom: 14px;
+}
+
+.letter-intro {
+  font-size: 0.95rem;
+  line-height: 1.65;
+  color: var(--color-ink-soft);
+}
+
+/* ==========================================================================
+   Inside Letter — Middle Panel (3 Signature Compliments)
+   ========================================================================== */
+.letter-middle {
+  padding: 24px 28px;
+}
+
+.compliments-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  position: relative;
+  z-index: 2;
+}
+
+.compliment-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 15px;
+  padding: 16px 18px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.56);
+  border: 1px solid rgba(200, 90, 114, 0.14);
+  transition: transform 280ms var(--ease-out-expo), border-color 280ms ease, background 280ms ease;
+}
+
+.compliment-card:hover {
+  transform: translateY(-2px);
+  background: rgba(255, 255, 255, 0.82);
+  border-color: rgba(200, 90, 114, 0.28);
+}
+
+.compliment-card__icon {
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--color-rose-soft), rgba(255, 245, 238, 0.95));
+  color: var(--color-rose);
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(200, 90, 114, 0.18);
+}
+
+.compliment-card__icon svg {
+  width: 19px;
+  height: 19px;
+}
+
+.compliment-card__title {
+  font-family: var(--font-serif);
+  font-size: 1.38rem;
+  font-weight: 600;
+  color: var(--color-rose-deep);
+  margin-bottom: 4px;
+  line-height: 1.2;
+}
+
+.compliment-card__text {
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: var(--color-ink-soft);
+}
+
+/* ==========================================================================
+   Inside Letter — Bottom Panel (Bonus Compliment & Signature)
+   ========================================================================== */
+.letter-bottom {
+  padding: 24px 28px 34px;
+  min-height: 245px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.letter-bottom__content {
+  width: 100%;
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 22px;
+  text-align: center;
+}
+
+.bonus-note {
+  width: 100%;
+  padding: 18px 20px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, rgba(245, 221, 226, 0.42), rgba(255, 249, 242, 0.72));
+  border: 1px dashed rgba(200, 90, 114, 0.34);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.bonus-note__label {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  color: var(--color-rose);
+  font-weight: 600;
+}
+
+.bonus-note__text {
+  font-family: var(--font-serif);
+  font-size: 1.22rem;
+  font-style: italic;
+  line-height: 1.45;
+  color: var(--color-ink);
+  min-height: 2.9em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 260ms ease, transform 260ms var(--ease-out-expo);
+}
+
+.bonus-note__text.is-switching {
+  opacity: 0;
+  transform: translateY(6px);
+}
+
+.bonus-note__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 18px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid rgba(200, 90, 114, 0.28);
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--color-rose-deep);
+  box-shadow: 0 4px 12px rgba(158, 61, 84, 0.08);
+  transition: transform 220ms var(--ease-spring), background 220ms ease, box-shadow 220ms ease;
+}
+
+.bonus-note__btn:hover {
+  transform: translateY(-1px) scale(1.02);
+  background: #ffffff;
+  box-shadow: 0 6px 16px rgba(158, 61, 84, 0.14);
+}
+
+.bonus-note__btn:active {
+  transform: scale(0.97);
+}
+
+.bonus-note__sparkle {
+  color: var(--color-gold);
+}
+
+.letter-signature {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.letter-signature__line {
+  font-size: 0.84rem;
+  color: var(--color-ink-muted);
+}
+
+.letter-signature__hand {
+  font-family: var(--font-hand);
+  font-size: 1.7rem;
+  font-weight: 600;
+  color: var(--color-rose-deep);
+}
+
+/* ==========================================================================
+   Action Controls Below Unfolded Letter
+   ========================================================================== */
+.letter-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  opacity: 0;
+  transform: translateY(14px);
+  pointer-events: none;
+  transition: opacity 500ms ease, transform 500ms var(--ease-out-expo);
+}
+
+.letter-actions.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.action-btn {
+  padding: 11px 22px;
+  border-radius: var(--radius-pill);
+  font-size: 0.88rem;
+  font-weight: 600;
+  transition: transform 220ms var(--ease-spring), box-shadow 220ms ease, background 220ms ease;
+}
+
+.action-btn:hover {
+  transform: translateY(-2px);
+}
+
+.action-btn:active {
+  transform: scale(0.97);
+}
+
+.action-btn--primary {
+  background: linear-gradient(135deg, var(--color-rose) 0%, var(--color-rose-deep) 100%);
+  color: #fffaf8;
+  box-shadow: 0 8px 20px rgba(158, 61, 84, 0.25);
+}
+
+.action-btn--primary:hover {
+  box-shadow: 0 10px 24px rgba(158, 61, 84, 0.34);
+}
+
+.action-btn--ghost {
+  background: rgba(253, 250, 245, 0.78);
+  backdrop-filter: blur(8px);
+  color: var(--color-ink-soft);
+  border: 1px solid rgba(198, 154, 88, 0.34);
+}
+
+.action-btn--ghost:hover {
+  background: rgba(253, 250, 245, 0.96);
+  color: var(--color-ink);
+}
+
+/* ==========================================================================
+   Responsive Adjustments
+   ========================================================================== */
+@media (max-width: 520px) {
+  .stage {
+    padding: 44px 12px 52px;
+  }
+
+  .letter-top {
+    padding: 28px 20px 22px;
+    min-height: 220px;
+  }
+
+  .letter-middle {
+    padding: 18px 18px;
+  }
+
+  .letter-bottom {
+    padding: 20px 20px 28px;
+    min-height: 220px;
+  }
+
+  .compliment-card {
+    padding: 14px 14px;
+    gap: 12px;
+  }
+
+  .corner-floral {
+    width: 48px;
+    height: 48px;
+  }
+}

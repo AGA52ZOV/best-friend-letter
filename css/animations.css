@@ -1,0 +1,117 @@
+/* ==========================================================================
+   3D Paper Trifold Animations
+   ========================================================================== */
+
+/*
+ * Folded State:
+ * - Negative margins collapse the empty layout space left by folded flaps
+ *   so the folded envelope sits dead-center in the viewport.
+ * - translateZ BEFORE rotateX ensures strict 3D depth separation:
+ *   panel--middle (0px) < panel--bottom (4px) < panel--top (14px)
+ */
+.letter {
+  margin-top: 0;
+  margin-bottom: 0;
+  transition: margin-top 950ms var(--ease-paper), margin-bottom 950ms var(--ease-paper);
+}
+
+.letter-scene.is-folded .letter {
+  margin-top: calc(-1 * var(--fold-top-offset, 260px));
+  margin-bottom: calc(-1 * var(--fold-bottom-offset, 280px));
+  animation: gentle-float 4.8s ease-in-out infinite;
+}
+
+.letter-scene.is-folded .panel--top {
+  transform: translateZ(14px) rotateX(-179.6deg);
+  transition: transform 950ms var(--ease-paper) 420ms;
+}
+
+.letter-scene.is-folded .panel--bottom {
+  transform: translateZ(4px) rotateX(179.6deg);
+  transition: transform 900ms var(--ease-paper) 0ms;
+}
+
+/*
+ * Open State:
+ * - Top flap unfolds FIRST (120ms delay), revealing the greeting
+ * - Bottom flap unfolds SECOND (520ms delay), completing the flat paper sheet
+ */
+.letter-scene.is-open .panel--top {
+  transform: translateZ(0px) rotateX(0deg);
+  transition: transform 980ms var(--ease-paper) 120ms;
+}
+
+.letter-scene.is-open .panel--bottom {
+  transform: translateZ(0px) rotateX(0deg);
+  transition: transform 980ms var(--ease-paper) 520ms;
+}
+
+/* Subtle wax seal breathing pulse while folded */
+.letter-scene.is-folded .wax-seal {
+  animation: seal-pulse 2.8s ease-in-out infinite;
+}
+
+/* ==========================================================================
+   Staggered Content Reveal Inside the Unfolded Paper
+   ========================================================================== */
+.reveal-item {
+  opacity: 0;
+  transform: translateY(14px);
+  transition:
+    opacity 620ms var(--ease-out-expo) var(--reveal-delay, 0ms),
+    transform 620ms var(--ease-out-expo) var(--reveal-delay, 0ms);
+}
+
+.letter-scene.is-revealed .reveal-item {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ==========================================================================
+   Keyframes
+   ========================================================================== */
+@keyframes gentle-float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+@keyframes seal-pulse {
+  0%, 100% {
+    box-shadow:
+      0 8px 18px rgba(158, 61, 84, 0.36),
+      0 0 0 0 rgba(200, 90, 114, 0.35),
+      inset 0 2px 4px rgba(255, 225, 230, 0.35),
+      inset 0 -3px 6px rgba(90, 22, 38, 0.45);
+  }
+  50% {
+    box-shadow:
+      0 10px 22px rgba(158, 61, 84, 0.42),
+      0 0 0 10px rgba(200, 90, 114, 0),
+      inset 0 2px 4px rgba(255, 225, 230, 0.35),
+      inset 0 -3px 6px rgba(90, 22, 38, 0.45);
+  }
+}
+
+/* ==========================================================================
+   Reduced Motion Accessibility
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  .letter-scene.is-folded .letter,
+  .letter-scene.is-folded .wax-seal {
+    animation: none;
+  }
+
+  .panel--top,
+  .panel--bottom,
+  .reveal-item,
+  .letter-actions,
+  .stage__hint,
+  .bonus-note__text {
+    transition-duration: 150ms !important;
+    transition-delay: 0ms !important;
+  }
+}

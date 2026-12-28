@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Для самой лучшей подружки ✨</title>
+  <meta name="description" content="Тёплое письмо с комплиментами для самой милой, самой красивой и самой доброй подружки." />
+
+  <!-- Favicon (SVG heart) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath fill='%23c85a72' d='M32 56s-22-13.6-22-30C10 17.2 17 10 25 10c4.8 0 7 2.8 7 2.8S34.2 10 39 10c8 0 15 7.2 15 16 0 16.4-22 30-22 30z'/%3E%3C/svg%3E" />
+
+  <!-- Google Fonts with Cyrillic support -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+</head>
+<body>
+  <!-- Ambient Floating Petals & Sparkles Canvas -->
+  <canvas id="particles-canvas" class="ambient-canvas" aria-hidden="true"></canvas>
+
+  <!-- Soft Ambient Background Glows -->
+  <div class="bg-glow bg-glow--one" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow--two" aria-hidden="true"></div>
+
+  <!-- Top Utility Controls -->
+  <header class="top-bar">
+    <button
+      type="button"
+      id="sound-toggle"
+      class="icon-btn"
+      aria-label="Включить или выключить звук"
+      aria-pressed="true"
+      title="Звук"
+    >
+      <svg class="icon-btn__svg icon-btn__svg--on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+        <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+        <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+      </svg>
+      <svg class="icon-btn__svg icon-btn__svg--off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+        <line x1="23" y1="9" x2="17" y2="15"></line>
+        <line x1="17" y1="9" x2="23" y2="15"></line>
+      </svg>
+    </button>
+  </header>
+
+  <!-- Main Stage -->
+  <main class="stage">
+    <!-- Subtle Hint Above Folded Paper -->
+    <p id="stage-hint" class="stage__hint" aria-live="polite">
+      Нажми на печать, чтобы развернуть записку
+    </p>
+
+    <!-- 3D Letter Scene -->
+    <div id="letter-scene" class="letter-scene is-folded">
+      <div id="letter-tilt" class="letter-tilt">
+        <article class="letter" aria-label="Письмо с комплиментами">
+
+          <!-- ================= TOP FOLD PANEL ================= -->
+          <div class="panel panel--top">
+            <!-- Outer Cover (Visible when folded) -->
+            <div class="panel__face panel__face--back cover">
+              <div class="paper-grain" aria-hidden="true"></div>
+              <div class="cover__frame">
+                <span class="cover__ornament" aria-hidden="true">✦</span>
+                <p class="cover__eyebrow">Лично в руки</p>
+                <h2 class="cover__title">Для самой лучшей подружки</h2>
+                <p class="cover__subtitle">внутри — кое-что очень тёплое</p>
+              </div>
+
+              <!-- Interactive Wax Seal -->
+              <button
+                type="button"
+                id="wax-seal"
+                class="wax-seal"
+                aria-label="Развернуть бумажку"
+              >
+                <span class="wax-seal__ring" aria-hidden="true"></span>
+                <span class="wax-seal__inner">
+                  <svg class="wax-seal__heart" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                  </svg>
+                </span>
+              </button>
+            </div>
+
+            <!-- Inner Top Face (Visible when unfolded) -->
+            <div class="panel__face panel__face--front letter-top">
+              <div class="paper-grain" aria-hidden="true"></div>
+              <div class="crease-shadow crease-shadow--top" aria-hidden="true"></div>
+
+              <!-- Decorative Corner Botanicals -->
+              <svg class="corner-floral corner-floral--left" viewBox="0 0 80 80" fill="none" aria-hidden="true">
+                <path d="M12 68C14 40 34 20 64 14" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+                <path d="M26 46C22 36 27 26 35 24C34 33 32 41 26 46Z" fill="currentColor" fill-opacity="0.18" stroke="currentColor" stroke-width="1"/>
+                <path d="M40 30C42 21 51 16 58 18C52 24 47 28 40 30Z" fill="currentColor" fill-opacity="0.18" stroke="currentColor" stroke-width="1"/>
+                <circle cx="18" cy="56" r="2.2" fill="currentColor" fill-opacity="0.5"/>
+              </svg>
+              <svg class="corner-floral corner-floral--right" viewBox="0 0 80 80" fill="none" aria-hidden="true">
+                <path d="M12 68C14 40 34 20 64 14" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+                <path d="M26 46C22 36 27 26 35 24C34 33 32 41 26 46Z" fill="currentColor" fill-opacity="0.18" stroke="currentColor" stroke-width="1"/>
+                <path d="M40 30C42 21 51 16 58 18C52 24 47 28 40 30Z" fill="currentColor" fill-opacity="0.18" stroke="currentColor" stroke-width="1"/>
+                <circle cx="18" cy="56" r="2.2" fill="currentColor" fill-opacity="0.5"/>
+              </svg>
+
+              <div class="letter-top__content reveal-item" style="--reveal-delay: 0ms;">
+                <span class="letter-tag">Маленькое напоминание</span>
+                <h1 class="letter-heading">
+                  Моя самая лучшая подружка
+                </h1>
+                <p class="letter-intro">
+                  В обычной суете мы редко останавливаемся, чтобы сказать самые важные слова.
+                  Пусть эта маленькая записка всегда напоминает тебе о том, какая ты невероятная:
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- ================= MIDDLE BASE PANEL ================= -->
+          <div class="panel panel--middle">
+            <div class="panel__face panel__face--front letter-middle">
+              <div class="paper-grain" aria-hidden="true"></div>
+              <div class="crease-line crease-line--top" aria-hidden="true"></div>
+              <div class="crease-line crease-line--bottom" aria-hidden="true"></div>
+
+              <div class="compliments-list">
+                <!-- Compliment 1: Самая милая -->
+                <section class="compliment-card reveal-item" style="--reveal-delay: 160ms;">
+                  <div class="compliment-card__icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M12 3l1.9 5.3L19 10l-5.1 1.7L12 17l-1.9-5.3L5 10l5.1-1.7L12 3z"/>
+                    </svg>
+                  </div>
+                  <div class="compliment-card__body">
+                    <h2 class="compliment-card__title">Самая милая</h2>
+                    <p class="compliment-card__text">
+                      Твоя улыбка, твой смех и то, как искренне ты радуешься мелочам,
+                      делают этот мир намного уютнее. Рядом с тобой всегда тепло и спокойно.
+                    </p>
+                  </div>
+                </section>
+
+                <!-- Compliment 2: Самая красивая -->
+                <section class="compliment-card reveal-item" style="--reveal-delay: 300ms;">
+                  <div class="compliment-card__icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M12 22c4-2 7-6 7-11a7 7 0 0 0-14 0c0 5 3 9 7 11z"/>
+                      <path d="M12 7v8"/>
+                      <path d="M9 10c1.5 1 4.5 1 6 0"/>
+                    </svg>
+                  </div>
+                  <div class="compliment-card__body">
+                    <h2 class="compliment-card__title">Самая красивая</h2>
+                    <p class="compliment-card__text">
+                      Ты прекрасна и внешне, и душой — в твоих глазах столько особенного света
+                      и очарования, что невозможно не восхищаться тем, как ты сияешь.
+                    </p>
+                  </div>
+                </section>
+
+                <!-- Compliment 3: Самая добрая -->
+                <section class="compliment-card reveal-item" style="--reveal-delay: 440ms;">
+                  <div class="compliment-card__icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+                    </svg>
+                  </div>
+                  <div class="compliment-card__body">
+                    <h2 class="compliment-card__title">Самая добрая</h2>
+                    <p class="compliment-card__text">
+                      У тебя огромное, чуткое и светлое сердце. Спасибо за твою нежность,
+                      поддержку и за то, что с тобой всегда чувствуешь, что тебя по-настоящему ценят.
+                    </p>
+                  </div>
+                </section>
+              </div>
+            </div>
+          </div>
+
+          <!-- ================= BOTTOM FOLD PANEL ================= -->
+          <div class="panel panel--bottom">
+            <!-- Outer Back of Bottom Flap -->
+            <div class="panel__face panel__face--back flap-back">
+              <div class="paper-grain" aria-hidden="true"></div>
+            </div>
+
+            <!-- Inner Bottom Face (Visible when unfolded) -->
+            <div class="panel__face panel__face--front letter-bottom">
+              <div class="paper-grain" aria-hidden="true"></div>
+              <div class="crease-shadow crease-shadow--bottom" aria-hidden="true"></div>
+
+              <div class="letter-bottom__content reveal-item" style="--reveal-delay: 560ms;">
+                <!-- Interactive Extra Compliment Note -->
+                <div class="bonus-note">
+                  <span class="bonus-note__label">И ещё кое-что...</span>
+                  <p id="bonus-compliment" class="bonus-note__text" aria-live="polite">
+                    С тобой даже самый обычный день превращается в маленькое чудо.
+                  </p>
+                  <button type="button" id="next-compliment-btn" class="bonus-note__btn">
+                    <span>Ещё комплимент</span>
+                    <span class="bonus-note__sparkle" aria-hidden="true">✦</span>
+                  </button>
+                </div>
+
+                <!-- Handwritten Signature -->
+                <footer class="letter-signature">
+                  <p class="letter-signature__line">Береги себя и чаще улыбайся</p>
+                  <p class="letter-signature__hand">С любовью и теплом ♡</p>
+                </footer>
+              </div>
+            </div>
+          </div>
+
+        </article>
+      </div>
+    </div>
+
+    <!-- Action Controls (Appear After Unfolding) -->
+    <div id="letter-actions" class="letter-actions" aria-hidden="true">
+      <button type="button" id="petals-btn" class="action-btn action-btn--primary">
+        <span>Осыпать лепестками</span>
+      </button>
+      <button type="button" id="fold-btn" class="action-btn action-btn--ghost">
+        <span>Свернуть бумажку</span>
+      </button>
+    </div>
+  </main>
+
+  <!-- Scripts -->
+  <script src="js/animations.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
