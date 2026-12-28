@@ -1,8 +1,8 @@
 /* ==========================================================================
-   Design Tokens — Warm Romantic Stationery Aesthetic
+   Design Tokens — Warm Romantic Stationery Aesthetic (Day & Candlelight)
    ========================================================================== */
 :root {
-  /* Palette */
+  /* Day Palette */
   --color-bg-top: #f7ece8;
   --color-bg-bottom: #ecd8d4;
   --color-paper: #fdfaf5;
@@ -11,12 +11,18 @@
   --color-ink: #3f2d2a;
   --color-ink-soft: #6e5550;
   --color-ink-muted: #9b827b;
+  --color-hint: #6e5550;
 
   --color-rose: #c85a72;
   --color-rose-deep: #9e3d54;
   --color-rose-soft: #f5dde2;
   --color-gold: #c69a58;
   --color-gold-soft: rgba(198, 154, 88, 0.25);
+
+  /* Light sheen coordinates (updated by JS) */
+  --sheen-x: 50%;
+  --sheen-y: 35%;
+  --sheen-opacity: 0;
 
   /* Typography */
   --font-serif: 'Cormorant Garamond', Georgia, serif;
@@ -44,6 +50,21 @@
   --ease-paper: cubic-bezier(0.32, 0.72, 0.24, 1);
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* Candlelight Evening Theme */
+html[data-theme="evening"] {
+  --color-bg-top: #1a1116;
+  --color-bg-bottom: #2a1a21;
+  --color-paper: #fbf3e6;
+  --color-paper-warm: #f2e4d1;
+  --color-hint: #ebd7cb;
+  --shadow-folded:
+    0 28px 60px -10px rgba(0, 0, 0, 0.58),
+    0 0 42px rgba(242, 178, 102, 0.16);
+  --shadow-open:
+    0 32px 72px -12px rgba(0, 0, 0, 0.54),
+    0 0 48px rgba(242, 178, 102, 0.14);
 }
 
 /* ==========================================================================
@@ -74,6 +95,14 @@ body {
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
   position: relative;
+  transition: background 700ms ease;
+}
+
+html[data-theme="evening"] body {
+  background:
+    radial-gradient(circle at 50% 25%, rgba(248, 178, 102, 0.18) 0%, transparent 55%),
+    radial-gradient(circle at 82% 80%, rgba(196, 86, 118, 0.16) 0%, transparent 50%),
+    linear-gradient(160deg, var(--color-bg-top) 0%, var(--color-bg-bottom) 100%);
 }
 
 button {
@@ -90,7 +119,7 @@ button:focus-visible {
 }
 
 /* ==========================================================================
-   Ambient Background & Canvas
+   Ambient Background, Candlelight Glow & Hug Overlay
    ========================================================================== */
 .ambient-canvas {
   position: fixed;
@@ -108,6 +137,7 @@ button:focus-visible {
   pointer-events: none;
   z-index: 0;
   opacity: 0.55;
+  transition: opacity 700ms ease, background 700ms ease;
 }
 
 .bg-glow--one {
@@ -126,14 +156,83 @@ button:focus-visible {
   left: -90px;
 }
 
+.bg-glow--candle {
+  width: 520px;
+  height: 520px;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(circle, rgba(255, 188, 108, 0.28) 0%, transparent 70%);
+  opacity: 0;
+}
+
+html[data-theme="evening"] .bg-glow--one {
+  background: rgba(200, 90, 114, 0.22);
+}
+
+html[data-theme="evening"] .bg-glow--two {
+  background: rgba(245, 176, 98, 0.22);
+}
+
+html[data-theme="evening"] .bg-glow--candle {
+  opacity: 0.85;
+  animation: candle-flicker 5.5s ease-in-out infinite;
+}
+
+/* Hug Warmth Ripple */
+.hug-ripple {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 25;
+  opacity: 0;
+  background: radial-gradient(circle at center, rgba(255, 196, 178, 0.42) 0%, rgba(232, 134, 158, 0.2) 45%, transparent 75%);
+  transform: scale(0.72);
+}
+
+.hug-ripple.is-pulsing {
+  animation: hug-warmth 1250ms var(--ease-out-expo) forwards;
+}
+
+/* Hug Toast */
+.hug-toast {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%) translateY(16px);
+  z-index: 40;
+  padding: 11px 22px;
+  border-radius: var(--radius-pill);
+  background: rgba(253, 250, 245, 0.94);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(200, 90, 114, 0.28);
+  box-shadow: 0 12px 30px rgba(74, 42, 38, 0.18);
+  color: var(--color-rose-deep);
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-align: center;
+  max-width: min(90vw, 420px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 320ms ease, transform 380ms var(--ease-out-expo);
+}
+
+.hug-toast.is-visible {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
 /* ==========================================================================
-   Top Bar
+   Top Bar Controls
    ========================================================================== */
 .top-bar {
   position: fixed;
   top: 16px;
   right: 16px;
   z-index: 30;
+  display: flex;
+  align-items: center;
+  gap: 8px;
 }
 
 .icon-btn {
@@ -143,17 +242,40 @@ button:focus-visible {
   display: grid;
   place-items: center;
   color: var(--color-ink-soft);
-  background: rgba(253, 250, 245, 0.72);
+  background: rgba(253, 250, 245, 0.76);
   backdrop-filter: blur(10px);
-  border: 1px solid rgba(198, 154, 88, 0.25);
+  border: 1px solid rgba(198, 154, 88, 0.28);
   box-shadow: 0 4px 14px rgba(74, 42, 38, 0.08);
-  transition: transform 220ms var(--ease-out-expo), color 220ms ease, background 220ms ease;
+  transition: transform 220ms var(--ease-out-expo), color 220ms ease, background 220ms ease, box-shadow 220ms ease;
+}
+
+html[data-theme="evening"] .icon-btn {
+  background: rgba(46, 30, 38, 0.78);
+  color: #f2d9c9;
+  border-color: rgba(242, 186, 116, 0.3);
 }
 
 .icon-btn:hover {
   transform: translateY(-1px);
   color: var(--color-rose);
-  background: rgba(253, 250, 245, 0.92);
+  background: rgba(253, 250, 245, 0.94);
+}
+
+html[data-theme="evening"] .icon-btn:hover {
+  background: rgba(62, 40, 50, 0.94);
+  color: #ffd399;
+}
+
+.icon-btn.is-active {
+  color: var(--color-rose);
+  border-color: rgba(200, 90, 114, 0.45);
+  box-shadow: 0 0 16px rgba(200, 90, 114, 0.26);
+}
+
+html[data-theme="evening"] .icon-btn.is-active {
+  color: #ffd399;
+  border-color: rgba(255, 211, 153, 0.55);
+  box-shadow: 0 0 16px rgba(255, 188, 108, 0.3);
 }
 
 .icon-btn__svg {
@@ -161,7 +283,8 @@ button:focus-visible {
   height: 19px;
 }
 
-.icon-btn__svg--off {
+.icon-btn__svg--off,
+.icon-btn__svg--evening {
   display: none;
 }
 
@@ -170,6 +293,14 @@ button:focus-visible {
 }
 
 .icon-btn[aria-pressed="false"] .icon-btn__svg--off {
+  display: block;
+}
+
+html[data-theme="evening"] .icon-btn__svg--day {
+  display: none;
+}
+
+html[data-theme="evening"] .icon-btn__svg--evening {
   display: block;
 }
 
@@ -185,17 +316,17 @@ button:focus-visible {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 52px 16px 64px;
+  padding: 58px 16px 68px;
   gap: 24px;
 }
 
 .stage__hint {
   font-family: var(--font-hand);
-  font-size: 1.45rem;
-  color: var(--color-ink-soft);
+  font-size: 1.5rem;
+  color: var(--color-hint);
   letter-spacing: 0.01em;
   text-align: center;
-  transition: opacity 420ms ease, transform 420ms var(--ease-out-expo);
+  transition: opacity 420ms ease, transform 420ms var(--ease-out-expo), color 500ms ease;
 }
 
 .stage__hint.is-hidden {
@@ -214,7 +345,6 @@ button:focus-visible {
   transition: transform 950ms var(--ease-paper);
 }
 
-/* Center the folded packet visually when top & bottom flaps are folded */
 .letter-scene.is-folded {
   cursor: pointer;
 }
@@ -233,7 +363,6 @@ button:focus-visible {
   position: relative;
 }
 
-/* Shared Panel Base */
 .panel {
   position: relative;
   width: 100%;
@@ -260,7 +389,7 @@ button:focus-visible {
   border: 1px solid rgba(198, 154, 88, 0.34);
 }
 
-/* Subtle paper grain texture via pure CSS SVG noise */
+/* Paper grain texture */
 .paper-grain {
   position: absolute;
   inset: 0;
@@ -268,6 +397,31 @@ button:focus-visible {
   opacity: 0.32;
   background-image: radial-gradient(rgba(120, 82, 68, 0.14) 0.6px, transparent 0.6px);
   background-size: 14px 14px;
+}
+
+/* Dynamic Specular Paper Light Sheen */
+.paper-sheen {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 5;
+  opacity: var(--sheen-opacity);
+  background: radial-gradient(
+    360px circle at var(--sheen-x) var(--sheen-y),
+    rgba(255, 252, 244, 0.42),
+    rgba(255, 232, 200, 0.12) 45%,
+    transparent 72%
+  );
+  transition: opacity 400ms ease;
+}
+
+html[data-theme="evening"] .paper-sheen {
+  background: radial-gradient(
+    380px circle at var(--sheen-x) var(--sheen-y),
+    rgba(255, 214, 148, 0.3),
+    rgba(255, 190, 118, 0.08) 45%,
+    transparent 74%
+  );
 }
 
 /* Panel Specific Borders & Layering */
@@ -314,7 +468,7 @@ button:focus-visible {
   box-shadow: var(--shadow-folded);
 }
 
-/* Paper Fold Crease Lines & Dynamic Shadows */
+/* Paper Fold Crease Lines & Shadows */
 .crease-line {
   position: absolute;
   left: 0;
@@ -361,7 +515,7 @@ button:focus-visible {
 }
 
 /* ==========================================================================
-   Folded Cover Design & Wax Seal
+   Folded Cover Design & Two-Half Cracking Wax Seal
    ========================================================================== */
 .cover {
   display: flex;
@@ -414,31 +568,48 @@ button:focus-visible {
   color: var(--color-rose);
 }
 
-/* Wax Seal — sits right across the folded flap seam */
+/* Wax Seal Container */
 .wax-seal {
   position: absolute;
   bottom: -28px;
   left: 50%;
   transform: translateX(-50%) translateZ(4px);
-  width: 66px;
-  height: 66px;
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  z-index: 6;
+  display: block;
+  transition: transform 320ms var(--ease-spring);
+}
+
+.wax-seal__flash {
+  position: absolute;
+  inset: -10px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 226, 154, 0.95) 0%, rgba(235, 162, 108, 0.45) 45%, transparent 70%);
+  opacity: 0;
+  transform: scale(0.4);
+  pointer-events: none;
+}
+
+/* Two halves of the wax seal with jagged organic crack seam */
+.wax-seal__half {
+  position: absolute;
+  inset: 0;
   border-radius: 50%;
   background: radial-gradient(circle at 32% 28%, #df7389 0%, var(--color-rose) 48%, var(--color-rose-deep) 100%);
   box-shadow: var(--shadow-seal);
   display: grid;
   place-items: center;
-  z-index: 6;
-  transition: transform 320ms var(--ease-spring), opacity 320ms ease, filter 320ms ease;
+  transition: transform 460ms var(--ease-out-expo), opacity 420ms ease;
 }
 
-.wax-seal::before {
-  content: '';
-  position: absolute;
-  inset: -4px;
-  border-radius: 52% 48% 54% 46% / 47% 53% 47% 53%;
-  background: radial-gradient(circle at 35% 30%, #d4647c, var(--color-rose-deep));
-  z-index: -1;
-  opacity: 0.92;
+.wax-seal__half--left {
+  clip-path: polygon(0 0, 52% 0, 46% 24%, 55% 47%, 45% 74%, 52% 100%, 0 100%);
+}
+
+.wax-seal__half--right {
+  clip-path: polygon(51% 0, 100% 0, 100% 100%, 51% 100%, 44% 74%, 54% 47%, 45% 24%);
 }
 
 .wax-seal__ring {
@@ -448,27 +619,34 @@ button:focus-visible {
   border: 1.5px solid rgba(255, 224, 230, 0.35);
 }
 
-.wax-seal__inner {
-  display: grid;
-  place-items: center;
-  color: rgba(255, 238, 240, 0.92);
-  filter: drop-shadow(0 1px 1px rgba(90, 22, 38, 0.4));
-}
-
 .wax-seal__heart {
   width: 24px;
   height: 24px;
+  color: rgba(255, 238, 240, 0.94);
+  filter: drop-shadow(0 1px 1px rgba(90, 22, 38, 0.4));
 }
 
 .letter-scene.is-folded:hover .wax-seal {
-  transform: translateX(-50%) scale(1.09);
+  transform: translateX(-50%) translateZ(4px) scale(1.09);
 }
 
+/* Cracking state: golden seam flash + halves split apart */
 .wax-seal.is-breaking {
-  transform: translateX(-50%) scale(1.32);
-  opacity: 0;
-  filter: blur(3px);
   pointer-events: none;
+}
+
+.wax-seal.is-breaking .wax-seal__flash {
+  animation: crack-flash 460ms var(--ease-out-expo) forwards;
+}
+
+.wax-seal.is-breaking .wax-seal__half--left {
+  transform: translate(-26px, -6px) rotate(-22deg) scale(0.92);
+  opacity: 0;
+}
+
+.wax-seal.is-breaking .wax-seal__half--right {
+  transform: translate(26px, 6px) rotate(22deg) scale(0.92);
+  opacity: 0;
 }
 
 /* ==========================================================================
@@ -562,7 +740,7 @@ button:focus-visible {
 
 .compliment-card:hover {
   transform: translateY(-2px);
-  background: rgba(255, 255, 255, 0.82);
+  background: rgba(255, 255, 255, 0.84);
   border-color: rgba(200, 90, 114, 0.28);
 }
 
@@ -599,11 +777,11 @@ button:focus-visible {
 }
 
 /* ==========================================================================
-   Inside Letter — Bottom Panel (Bonus Compliment & Signature)
+   Inside Letter — Bottom Panel (Compliment Jar & Signature)
    ========================================================================== */
 .letter-bottom {
   padding: 24px 28px 34px;
-  min-height: 245px;
+  min-height: 260px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -616,7 +794,7 @@ button:focus-visible {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 22px;
+  gap: 20px;
   text-align: center;
 }
 
@@ -624,25 +802,65 @@ button:focus-visible {
   width: 100%;
   padding: 18px 20px;
   border-radius: 12px;
-  background: linear-gradient(135deg, rgba(245, 221, 226, 0.42), rgba(255, 249, 242, 0.72));
+  background: linear-gradient(135deg, rgba(245, 221, 226, 0.42), rgba(255, 249, 242, 0.75));
   border: 1px dashed rgba(200, 90, 114, 0.34);
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 10px;
+  transition: border-color 400ms ease, background 400ms ease;
+}
+
+.bonus-note.is-complete {
+  border-style: solid;
+  border-color: rgba(198, 154, 88, 0.65);
+  background: linear-gradient(135deg, rgba(255, 236, 200, 0.42), rgba(245, 221, 226, 0.48));
+}
+
+.bonus-note__header {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
 }
 
 .bonus-note__label {
   font-size: 0.72rem;
   text-transform: uppercase;
-  letter-spacing: 0.18em;
+  letter-spacing: 0.16em;
   color: var(--color-rose);
   font-weight: 600;
 }
 
+.bonus-note__counter {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--color-ink-muted);
+  background: rgba(255, 255, 255, 0.7);
+  padding: 3px 10px;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(198, 154, 88, 0.25);
+}
+
+.bonus-note__progress {
+  width: 100%;
+  height: 4px;
+  border-radius: var(--radius-pill);
+  background: rgba(200, 90, 114, 0.14);
+  overflow: hidden;
+}
+
+.bonus-note__progress-bar {
+  height: 100%;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(90deg, var(--color-rose), var(--color-gold));
+  transition: width 360ms var(--ease-out-expo);
+}
+
 .bonus-note__text {
   font-family: var(--font-serif);
-  font-size: 1.22rem;
+  font-size: 1.24rem;
   font-style: italic;
   line-height: 1.45;
   color: var(--color-ink);
@@ -658,13 +876,43 @@ button:focus-visible {
   transform: translateY(6px);
 }
 
+.jar-finale {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: rgba(255, 252, 245, 0.85);
+  border: 1px solid rgba(198, 154, 88, 0.45);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  animation: fade-pop 500ms var(--ease-out-expo);
+}
+
+.jar-finale[hidden] {
+  display: none;
+}
+
+.jar-finale__badge {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-gold);
+}
+
+.jar-finale__text {
+  font-size: 0.86rem;
+  line-height: 1.5;
+  color: var(--color-rose-deep);
+}
+
 .bonus-note__btn {
   display: inline-flex;
   align-items: center;
   gap: 6px;
   padding: 8px 18px;
   border-radius: var(--radius-pill);
-  background: rgba(255, 255, 255, 0.85);
+  background: rgba(255, 255, 255, 0.88);
   border: 1px solid rgba(200, 90, 114, 0.28);
   font-size: 0.84rem;
   font-weight: 600;
@@ -700,7 +948,7 @@ button:focus-visible {
 
 .letter-signature__hand {
   font-family: var(--font-hand);
-  font-size: 1.7rem;
+  font-size: 1.75rem;
   font-weight: 600;
   color: var(--color-rose-deep);
 }
@@ -712,7 +960,7 @@ button:focus-visible {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 12px;
+  gap: 10px;
   opacity: 0;
   transform: translateY(14px);
   pointer-events: none;
@@ -726,9 +974,12 @@ button:focus-visible {
 }
 
 .action-btn {
-  padding: 11px 22px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 11px 20px;
   border-radius: var(--radius-pill);
-  font-size: 0.88rem;
+  font-size: 0.87rem;
   font-weight: 600;
   transition: transform 220ms var(--ease-spring), box-shadow 220ms ease, background 220ms ease;
 }
@@ -739,6 +990,32 @@ button:focus-visible {
 
 .action-btn:active {
   transform: scale(0.97);
+}
+
+.action-btn--hug {
+  background: linear-gradient(135deg, #f3a683 0%, #e07a8e 100%);
+  color: #fffaf8;
+  box-shadow: 0 8px 20px rgba(224, 122, 142, 0.28);
+}
+
+.action-btn--hug:hover {
+  box-shadow: 0 10px 24px rgba(224, 122, 142, 0.38);
+}
+
+.action-btn__badge {
+  display: inline-grid;
+  place-items: center;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 6px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.28);
+  font-size: 0.76rem;
+  font-weight: 700;
+}
+
+.action-btn__badge[hidden] {
+  display: none;
 }
 
 .action-btn--primary {
@@ -752,10 +1029,16 @@ button:focus-visible {
 }
 
 .action-btn--ghost {
-  background: rgba(253, 250, 245, 0.78);
+  background: rgba(253, 250, 245, 0.8);
   backdrop-filter: blur(8px);
   color: var(--color-ink-soft);
   border: 1px solid rgba(198, 154, 88, 0.34);
+}
+
+html[data-theme="evening"] .action-btn--ghost {
+  background: rgba(48, 32, 40, 0.82);
+  color: #f2d9c9;
+  border-color: rgba(242, 186, 116, 0.32);
 }
 
 .action-btn--ghost:hover {
@@ -763,12 +1046,17 @@ button:focus-visible {
   color: var(--color-ink);
 }
 
+html[data-theme="evening"] .action-btn--ghost:hover {
+  background: rgba(66, 44, 54, 0.96);
+  color: #fff4ea;
+}
+
 /* ==========================================================================
    Responsive Adjustments
    ========================================================================== */
 @media (max-width: 520px) {
   .stage {
-    padding: 44px 12px 52px;
+    padding: 58px 12px 54px;
   }
 
   .letter-top {
@@ -782,7 +1070,7 @@ button:focus-visible {
 
   .letter-bottom {
     padding: 20px 20px 28px;
-    min-height: 220px;
+    min-height: 235px;
   }
 
   .compliment-card {

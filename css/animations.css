@@ -33,26 +33,27 @@
 
 /*
  * Open State:
- * - Top flap unfolds FIRST (120ms delay), revealing the greeting
- * - Bottom flap unfolds SECOND (520ms delay), completing the flat paper sheet
+ * - Small pause (240ms) lets the wax seal visibly crack apart first
+ * - Top flap unfolds FIRST, revealing the greeting
+ * - Bottom flap unfolds SECOND, completing the flat paper sheet
  */
 .letter-scene.is-open .panel--top {
   transform: translateZ(0px) rotateX(0deg);
-  transition: transform 980ms var(--ease-paper) 120ms;
+  transition: transform 980ms var(--ease-paper) 240ms;
 }
 
 .letter-scene.is-open .panel--bottom {
   transform: translateZ(0px) rotateX(0deg);
-  transition: transform 980ms var(--ease-paper) 520ms;
+  transition: transform 980ms var(--ease-paper) 640ms;
 }
 
-/* Subtle wax seal breathing pulse while folded */
+/* Subtle wax seal breathing glow while folded */
 .letter-scene.is-folded .wax-seal {
   animation: seal-pulse 2.8s ease-in-out infinite;
 }
 
 /* ==========================================================================
-   Staggered Content Reveal Inside the Unfolded Paper
+   Staggered Content Reveal & Handwritten Ink Sweep
    ========================================================================== */
 .reveal-item {
   opacity: 0;
@@ -65,6 +66,20 @@
 .letter-scene.is-revealed .reveal-item {
   opacity: 1;
   transform: translateY(0);
+}
+
+/* Handwritten ink left-to-right writing sweep */
+.ink-reveal {
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path 1150ms cubic-bezier(0.25, 0.85, 0.35, 1) 120ms;
+}
+
+.ink-reveal--delayed {
+  transition-delay: 720ms;
+}
+
+.letter-scene.is-revealed .ink-reveal {
+  clip-path: inset(0 0 0 0);
 }
 
 /* ==========================================================================
@@ -81,18 +96,65 @@
 
 @keyframes seal-pulse {
   0%, 100% {
-    box-shadow:
-      0 8px 18px rgba(158, 61, 84, 0.36),
-      0 0 0 0 rgba(200, 90, 114, 0.35),
-      inset 0 2px 4px rgba(255, 225, 230, 0.35),
-      inset 0 -3px 6px rgba(90, 22, 38, 0.45);
+    filter: drop-shadow(0 6px 14px rgba(158, 61, 84, 0.32));
   }
   50% {
-    box-shadow:
-      0 10px 22px rgba(158, 61, 84, 0.42),
-      0 0 0 10px rgba(200, 90, 114, 0),
-      inset 0 2px 4px rgba(255, 225, 230, 0.35),
-      inset 0 -3px 6px rgba(90, 22, 38, 0.45);
+    filter: drop-shadow(0 8px 22px rgba(200, 90, 114, 0.56));
+  }
+}
+
+@keyframes crack-flash {
+  0% {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+  35% {
+    opacity: 1;
+    transform: scale(1.25);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.85);
+  }
+}
+
+@keyframes hug-warmth {
+  0% {
+    opacity: 0;
+    transform: scale(0.7);
+  }
+  30% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.35);
+  }
+}
+
+@keyframes candle-flicker {
+  0%, 100% {
+    opacity: 0.78;
+    transform: translate(-50%, -50%) scale(1);
+  }
+  33% {
+    opacity: 0.92;
+    transform: translate(-49%, -51%) scale(1.05);
+  }
+  66% {
+    opacity: 0.82;
+    transform: translate(-51%, -49%) scale(0.97);
+  }
+}
+
+@keyframes fade-pop {
+  0% {
+    opacity: 0;
+    transform: scale(0.95) translateY(6px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
   }
 }
 
@@ -101,17 +163,23 @@
    ========================================================================== */
 @media (prefers-reduced-motion: reduce) {
   .letter-scene.is-folded .letter,
-  .letter-scene.is-folded .wax-seal {
+  .letter-scene.is-folded .wax-seal,
+  html[data-theme="evening"] .bg-glow--candle {
     animation: none;
   }
 
   .panel--top,
   .panel--bottom,
   .reveal-item,
+  .ink-reveal,
   .letter-actions,
   .stage__hint,
   .bonus-note__text {
     transition-duration: 150ms !important;
     transition-delay: 0ms !important;
+  }
+
+  .ink-reveal {
+    clip-path: none;
   }
 }
